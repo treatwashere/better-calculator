@@ -1,1 +1,49 @@
-# better-calculator
+# Better Calculator — iPhone App
+
+A native SwiftUI calculator for iPhone, in the style of the modern iOS Calculator.
+
+## Features
+
+- **Edge-to-edge layout** that respects the Dynamic Island, notch and home indicator, and fits every iPhone from SE to Pro Max.
+- **Light & Dark mode.** Follows the system setting, or you can force it from the top-right menu (*Appearance*) or from Settings (*Dark Mode* toggle and System / Light / Dark picker).
+  - Dark: `#000000` background, `#2B2B2E` number keys, `#5C5C5F` function keys, `#FF9F0A` operator keys.
+  - Light: `#F2F2F7` background, white number keys with a soft shadow, `#D1D1D6` function keys, `#FF9F0A` operator keys.
+- **Native haptics** (`UIImpactFeedbackGenerator`, selection and notification feedback), which you can turn off in Settings.
+- **Top controls:** a frosted History button on the left, and a frosted calculator menu on the right with a checkmark next to the active mode (Basic, Scientific, Maths Notes, Convert), plus Appearance and Settings & Info.
+- **Basic:** a 4 × 5 round keypad with press scaling, a large thin display that shrinks as digits grow, a muted expression preview, swipe-to-delete on the display, operator highlighting, correct operator precedence, repeat-equals and iOS-style `%`.
+- **Scientific:** five rows of capsule keys above the keypad: brackets, memory (`mc m+ m- mr`), `2nd` alternates (inverse trig, `yˣ`, `2ˣ`, `logᵧ`, `log₂`), powers, roots, logs, `x!`, trig and hyperbolic functions, `e`, `EE`, `π`, `Rand`, and a Rad/Deg toggle that shows a small **Rad** label on the display.
+- **Convert:** two rows split by a divider, with an orange `↑↓` swap button. Covers currencies (22 of them, with live rates from open.er-api.com cached on the device and built-in fallback rates when offline), Length, Weight and Temperature. The keypad drives the input, so you can type sums too.
+- **Maths Notes:** a header with the note count, a notes list, a bottom search bar with on-device voice search, and a compose button. In the editor, type any sum ending in `=` (for example `500 × 10 =`) and the answer `5,000` appears in orange and stays live as you edit. Percentages, brackets, `√`, `^`, `π`, trig functions and labelled lines such as `Rent: 1,850 ÷ 3 =` all work. A maths-symbol bar sits above the keyboard.
+- **History sheet:** a frosted, draggable sheet (`.medium` / `.large`) grouped into Today, Yesterday, Previous 7 Days, Previous 30 Days, then by month. Tap a row to load it back into the calculator. **Edit** shows selection circles, an orange ✓ and a **Clear All** pill (which becomes **Delete (n)** when rows are selected).
+- **Persistent local storage:** history and notes are saved as JSON in Application Support. Settings and converter choices are saved in `UserDefaults`.
+- **"Web & Desktop Apps Coming Soon" banner** in Settings and at the bottom of Maths Notes.
+
+## Requirements
+
+- Xcode 16 or later
+- iOS 17.0 or later (iPhone, portrait)
+
+## Run it
+
+1. Open `BetterCalculator.xcodeproj` in Xcode.
+2. Select the **BetterCalculator** scheme and an iPhone simulator or device.
+3. To run on a device, choose your team under *Signing & Capabilities*. You may also need to change the bundle identifier (`com.bettercalculator.app`).
+4. Press **⌘R**.
+
+The project uses Xcode 16 synchronized folders, so new files you add under `BetterCalculator/` are picked up automatically. To regenerate the project with XcodeGen instead, run `xcodegen` with the included `project.yml`.
+
+## Structure
+
+```
+BetterCalculator/
+├── App/BetterCalculatorApp.swift      App entry, environment, appearance override
+├── Models/
+│   ├── CalculatorEngine.swift         Keypad state machine + precedence evaluator
+│   ├── ExpressionParser.swift         Free-text maths parser for Maths Notes
+│   ├── MathNoteProcessor.swift        Solves "… =" lines, keeps answers live
+│   ├── Converter.swift                Units, currencies, live rates
+│   └── Stores.swift                   History & notes persistence, history grouping
+├── Utilities/                         Formatting, maths helpers, theme, haptics, speech
+├── Views/                             Content, keypads, display, sheets, notes, convert
+└── Assets.xcassets                    App icon (light + dark), orange accent
+```
