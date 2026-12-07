@@ -36,7 +36,9 @@ The project uses Xcode 16 synchronized folders, so new files you add under `Bett
 
 ## Make an IPA
 
-**Without a Mac (GitHub Actions):** every push that changes `iOSApp/` runs the *Build iOS IPA* workflow on a macOS runner. You can also start it by hand from the repository's **Actions** tab (*Run workflow*). When it finishes, download **BetterCalculator-ipa** from the run's *Artifacts* section. The IPA is unsigned, so install it with a sideloading tool such as AltStore or Sideloadly, which signs it with your Apple ID.
+**Ready-made IPA:** [`iOSApp/BetterCalculator.ipa`](iOSApp/BetterCalculator.ipa). Open it on GitHub and choose **Download raw file**.
+
+**Without a Mac (GitHub Actions):** every push that changes `iOSApp/` runs the *Build iOS IPA* workflow on a macOS runner. The workflow rebuilds `iOSApp/BetterCalculator.ipa` and commits it back to the branch. You can also start it by hand from the repository's **Actions** tab (*Run workflow*). Each run also attaches the IPA as the **BetterCalculator-ipa** artifact. The IPA is unsigned, so install it with a sideloading tool such as AltStore or Sideloadly, which signs it with your Apple ID.
 
 **On a Mac:**
 
