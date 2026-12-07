@@ -25,25 +25,40 @@ A native SwiftUI calculator for iPhone, in the style of the modern iOS Calculato
 
 ## Run it
 
-1. Open `BetterCalculator.xcodeproj` in Xcode.
+Everything for the app lives in the `iOSApp/` folder.
+
+1. Open `iOSApp/BetterCalculator.xcodeproj` in Xcode.
 2. Select the **BetterCalculator** scheme and an iPhone simulator or device.
 3. To run on a device, choose your team under *Signing & Capabilities*. You may also need to change the bundle identifier (`com.bettercalculator.app`).
 4. Press **⌘R**.
 
 The project uses Xcode 16 synchronized folders, so new files you add under `BetterCalculator/` are picked up automatically. To regenerate the project with XcodeGen instead, run `xcodegen` with the included `project.yml`.
 
+## Make an IPA
+
+**Without a Mac (GitHub Actions):** every push that changes `iOSApp/` runs the *Build iOS IPA* workflow on a macOS runner. You can also start it by hand from the repository's **Actions** tab (*Run workflow*). When it finishes, download **BetterCalculator-ipa** from the run's *Artifacts* section. The IPA is unsigned, so install it with a sideloading tool such as AltStore or Sideloadly, which signs it with your Apple ID.
+
+**On a Mac:**
+
+```bash
+cd iOSApp
+./build-ipa.sh                               # unsigned IPA, for sideloading
+TEAM_ID=ABCDE12345 ./build-ipa.sh --signed   # signed IPA (needs an Apple Developer team)
+```
+
+The IPA is written to `iOSApp/build/BetterCalculator.ipa`. For signed builds, change `method` in `iOSApp/ExportOptions.plist` to `ad-hoc` or `app-store-connect` as needed.
+
 ## Structure
 
 ```
-BetterCalculator/
-├── App/BetterCalculatorApp.swift      App entry, environment, appearance override
-├── Models/
-│   ├── CalculatorEngine.swift         Keypad state machine + precedence evaluator
-│   ├── ExpressionParser.swift         Free-text maths parser for Maths Notes
-│   ├── MathNoteProcessor.swift        Solves "… =" lines, keeps answers live
-│   ├── Converter.swift                Units, currencies, live rates
-│   └── Stores.swift                   History & notes persistence, history grouping
-├── Utilities/                         Formatting, maths helpers, theme, haptics, speech
-├── Views/                             Content, keypads, display, sheets, notes, convert
-└── Assets.xcassets                    App icon (light + dark), orange accent
+iOSApp/
+├── BetterCalculator.xcodeproj          Xcode project (shared scheme included)
+├── build-ipa.sh                        IPA build script
+├── ExportOptions.plist                 Export settings for signed IPAs
+└── BetterCalculator/
+    ├── App/BetterCalculatorApp.swift   App entry, environment, appearance override
+    ├── Models/                         Calculator engine, notes maths, converter, storage
+    ├── Utilities/                      Formatting, maths helpers, theme, haptics, speech
+    ├── Views/                          Content, keypads, display, sheets, notes, convert
+    └── Assets.xcassets                 App icon (light + dark), orange accent
 ```
