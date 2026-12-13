@@ -66,6 +66,7 @@ fun ConvertScreen(vm: AppViewModel) {
 
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val metrics = KeypadMetrics.make(maxWidth, maxHeight, scientific = false, reservedTop = 290.dp)
+        val widthDp = maxWidth.value
         Column(
             Modifier
                 .fillMaxSize()
@@ -120,7 +121,7 @@ fun ConvertScreen(vm: AppViewModel) {
                         unit = vm.fromUnit,
                         units = vm.category.units,
                         primary = true,
-                        maxWidthDp = maxWidth.value,
+                        maxWidthDp = widthDp,
                         onSelect = { vm.selectFrom(it) },
                     )
                     Box(Modifier.fillMaxWidth().height(1.dp).background(palette.divider))
@@ -129,7 +130,7 @@ fun ConvertScreen(vm: AppViewModel) {
                         unit = vm.toUnit,
                         units = vm.category.units,
                         primary = false,
-                        maxWidthDp = maxWidth.value,
+                        maxWidthDp = widthDp,
                         onSelect = { vm.selectTo(it) },
                     )
                 }
