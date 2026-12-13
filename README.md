@@ -1,6 +1,9 @@
-# Better Calculator — iPhone App
+# Better Calculator — iPhone & Android
 
-A native SwiftUI calculator for iPhone, in the style of the modern iOS Calculator.
+A native calculator in the style of the modern iOS Calculator, in two versions with the same features:
+
+- **iPhone:** SwiftUI, in [`iOSApp/`](iOSApp). See *Run it* and *Make an IPA* below.
+- **Android:** Kotlin + Jetpack Compose, in [`AndroidApp/`](AndroidApp). See *Android* below.
 
 ## Features
 
@@ -63,4 +66,30 @@ iOSApp/
     ├── Utilities/                      Formatting, maths helpers, theme, haptics, speech
     ├── Views/                          Content, keypads, display, sheets, notes, convert
     └── Assets.xcassets                 App icon (light + dark), orange accent
+```
+
+## Android
+
+The Android app in `AndroidApp/` is a Kotlin + Jetpack Compose port of the iPhone app. It has the same four modes, the same colours, light/dark toggle, history sheet, Maths Notes and coming-soon banner, using Android's own haptics, voice input and bottom sheets. It needs Android 8.0 (API 26) or later.
+
+**Ready-made APK:** [`AndroidApp/BetterCalculator.apk`](AndroidApp/BetterCalculator.apk). Open it on GitHub, choose **Download raw file**, then open it on your phone and allow installing from that source.
+
+**Without Android Studio (GitHub Actions):** every push that changes `AndroidApp/` runs the *Build Android APK* workflow. It runs the unit tests, builds a release APK, and commits it back to the branch as `AndroidApp/BetterCalculator.apk`. Each run also attaches the APK as the **BetterCalculator-apk** artifact.
+
+**With Android Studio:** open the `AndroidApp` folder and press **Run**. From a terminal, run:
+
+```bash
+cd AndroidApp
+./gradlew assembleRelease      # → app/build/outputs/apk/release/app-release.apk
+./gradlew testDebugUnitTest    # calculator, notes, converter and history tests
+```
+
+APKs are signed with `app/sideload.keystore`, which is committed to the repo, so every build installs as an update over the last one. Anyone with the repo can sign with that key. Before publishing on Google Play, create your own private key and change `signingConfigs` in `app/build.gradle.kts`.
+
+```
+AndroidApp/app/src/main/java/com/bettercalculator/app/
+├── MainActivity.kt          Edge-to-edge activity, light/dark system bars
+├── logic/                   Calculator engine, notes parser, converter, history grouping (pure Kotlin)
+├── data/                    Settings, saved history & notes, live rates, ViewModel
+└── ui/                      Keypads, display, sheets, notes, convert, theme & haptics
 ```
